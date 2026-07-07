@@ -1,51 +1,34 @@
 import express from 'express';
 import cors from 'cors';
-import pinoHttp from 'pino-http';
 import { config } from 'dotenv';
+
+import { connectMongoDB } from './db/connectMongoDB.js';
+import { logger } from './middleware/logger.js';
+import { notFoundHandler } from './middleware/notFoundHandler.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import notesRoutes from './routes/notesRoutes.js';
 
 config();
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use(
-  pinoHttp({
-    transport: {
-      target: 'pino-pretty',
-    },
-  }),
-);
+const startServer = async () => {
+  await connectMongoDB();
 
-// ===== Маршрути =====
+  const app = express();
 
-app.get('/notes', (req, res) => {
-  res.status(200).json({ message: 'Retrieved all notes' });
-});
+  app.use(logger);
+  app.use(express.json());
+  app.use(cors());
 
-app.get('/notes/:noteId', (req, res) => {
-  const { noteId } = req.params;
-  res.status(200).json({ message: `Retrieved note with ID: ${noteId}` });
-});
+  app.use(notesRoutes);
 
-app.get('/test-error', () => {
-  throw new Error('Simulated server error');
-});
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
-// 404
-app.use((req, res) => {
-  res.status(404).json({ message: 'Route not found' });
-});
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+};
 
-// 500
-// eslint-disable-next-line no-unused-vars
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ message: err.message });
-});
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+startServer();
