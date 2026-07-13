@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { config } from 'dotenv';
+import { errors } from 'celebrate';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
@@ -23,6 +24,7 @@ const startServer = async () => {
 
   app.use(notesRoutes);
 
+  app.use(errors());
   app.use(notFoundHandler);
   app.use(errorHandler);
 
