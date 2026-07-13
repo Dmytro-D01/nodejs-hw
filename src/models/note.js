@@ -19,13 +19,14 @@ const noteSchema = new Schema(
       enum: TAGS,
       required: false,
       default: 'Todo',
-      index: true,
     },
   },
   {
     timestamps: true,
   },
 );
+
+noteSchema.index({ tag: 1 });
 
 const Note = model('Note', noteSchema);
 
