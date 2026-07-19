@@ -21,10 +21,12 @@
   },
   "homepage": "https://github.com/Dmytro-D01/nodejs-hw#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "celebrate": "^15.0.3",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
+    "express": "^4.21.2",
     "http-errors": "^2.0.1",
     "mongoose": "^9.7.4",
     "pino-http": "^11.0.0",
