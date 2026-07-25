@@ -6,6 +6,7 @@ import { errors } from 'celebrate';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
+import userRouter from './routes/userRoutes.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import notesRoutes from './routes/notesRoutes.js';
@@ -34,6 +35,7 @@ const startServer = async () => {
   app.use(notesRoutes);
 
   app.use(errors());
+  app.use('/users', userRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);
 
