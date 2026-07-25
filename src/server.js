@@ -35,8 +35,8 @@ const startServer = async () => {
   app.use(notesRoutes);
   app.use(userRouter);
 
-  app.use(errors());
   app.use(notFoundHandler);
+  app.use(errors());
   app.use(errorHandler);
 
   app.listen(PORT, () => {
