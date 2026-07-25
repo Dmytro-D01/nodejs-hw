@@ -15,7 +15,7 @@ export const updateUserAvatar = async (req, res, next) => {
     const updatedUser = await User.findByIdAndUpdate(
       userId,
       { avatar: result.secure_url },
-      { new: true },
+      { returnDocument: 'after' },
     );
 
     if (!updatedUser) {

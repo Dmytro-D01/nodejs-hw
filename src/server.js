@@ -31,11 +31,11 @@ const startServer = async () => {
     }),
   );
 
-  app.use('/auth', authRoutes);
+  app.use(authRoutes);
   app.use(notesRoutes);
+  app.use(userRouter);
 
   app.use(errors());
-  app.use('/users', userRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);
 
